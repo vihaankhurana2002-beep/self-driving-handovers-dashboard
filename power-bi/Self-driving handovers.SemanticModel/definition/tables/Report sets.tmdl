@@ -1,0 +1,17 @@
+table 'Report sets'
+	lineageTag: e6791a70-ade0-4da1-ab8e-055e5cbefcd7
+
+	column 'Report set'
+		dataType: string
+		lineageTag: 94de17b7-d339-4612-89cf-ad424a6e3562
+		summarizeBy: none
+		sourceColumn: Report set
+
+	partition 'Report sets' = m
+		mode: import
+		source =
+				let
+				    Tab = #table(type table [#"Report set" = text], {{"2024 annual reports"}, {"First-time filers"}})
+				in
+				    Tab
+

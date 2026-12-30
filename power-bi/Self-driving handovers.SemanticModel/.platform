@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Self-driving handovers"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "157a9b7f-753c-4c5d-acae-a705e6ffbae7"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "name": "Handovers",
+  "dataColors": [
+    "#1F5F99",
+    "#C2571A",
+    "#4B7F52",
+    "#7A5195",
+    "#8A6D1D",
+    "#52606D",
+    "#2A9D8F",
+    "#A23B53"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#1F2933",
+  "tableAccent": "#1F5F99",
+  "textClasses": {
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 10,
+      "color": "#52606D"
+    },
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 12,
+      "color": "#1F2933"
+    },
+    "callout": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 24,
+      "color": "#1F2933"
+    }
+  }
+}

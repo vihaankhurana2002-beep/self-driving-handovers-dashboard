@@ -1,0 +1,44 @@
+table Miles
+	lineageTag: 819ab120-06a2-432d-b39c-cb35ccf38c15
+
+	column 'Report set'
+		dataType: string
+		isHidden
+		lineageTag: 7124d60f-e56c-4ccd-94e7-d6d8c3e31ac5
+		summarizeBy: none
+		sourceColumn: Report set
+
+	column Company
+		dataType: string
+		isHidden
+		lineageTag: a6b1cca8-dfe0-44d5-b807-d1e02586dd29
+		summarizeBy: none
+		sourceColumn: Company
+
+	column Month
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: b824ad89-eb40-456e-907c-7989367f9691
+		summarizeBy: none
+		sourceColumn: Month
+
+	column Miles
+		dataType: double
+		isHidden
+		lineageTag: bd737db1-2e62-47fe-973b-a96be19fd592
+		summarizeBy: none
+		sourceColumn: Miles
+
+	partition Miles = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents(#"Data file"), null, true),
+				    Data = Source{[Item="Miles",Kind="Table"]}[Data],
+				    Rows = Table.SelectRows(Data, each [Period] = "2024 report year" and [Report set] <> "Driverless (no driver)"),
+				    Keep = Table.SelectColumns(Rows, {"Report set", "Company", "Month", "Miles"}),
+				    Typed = Table.TransformColumnTypes(Keep, {{"Report set", type text}, {"Company", type text}, {"Month", type date}, {"Miles", type number}})
+				in
+				    Typed
+

@@ -1,0 +1,5 @@
+expression 'Data file' = "C:\self-driving-handovers-dashboard\data\Cleaned disengagement data 2024.xlsx" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: d15518c5-7da4-42da-b6d0-ffca712d4158
+
+	annotation PBI_ResultType = Text
+

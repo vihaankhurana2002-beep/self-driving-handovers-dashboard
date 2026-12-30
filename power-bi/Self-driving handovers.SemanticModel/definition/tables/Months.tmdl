@@ -1,0 +1,29 @@
+table Months
+	lineageTag: 5d87b327-1d44-413f-8bb1-8f927e2032e0
+
+	column Month
+		dataType: dateTime
+		isKey
+		formatString: mmm yyyy
+		lineageTag: 857b3b29-e95a-44c8-8bb5-f1bdd353c0dc
+		summarizeBy: none
+		sourceColumn: Month
+
+	column 'Month name'
+		dataType: string
+		lineageTag: 232f26b3-c0ea-4ba6-9a24-5722a52b552d
+		summarizeBy: none
+		sourceColumn: Month name
+		sortByColumn: Month
+
+	partition Months = m
+		mode: import
+		source =
+				let
+				    List = List.Transform({0..11}, each Date.AddMonths(#date(2023, 12, 1), _)),
+				    Tab = Table.FromList(List, Splitter.SplitByNothing(), {"Month"}),
+				    Named = Table.AddColumn(Tab, "Month name", each Date.ToText([Month], "MMM yy", "en-US")),
+				    Typed = Table.TransformColumnTypes(Named, {{"Month", type date}, {"Month name", type text}})
+				in
+				    Typed
+

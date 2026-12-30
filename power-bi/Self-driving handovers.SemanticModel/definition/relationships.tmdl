@@ -1,0 +1,16 @@
+relationship handovers_month
+	fromColumn: Handovers.Month
+	toColumn: Months.Month
+
+relationship miles_month
+	fromColumn: Miles.Month
+	toColumn: Months.Month
+
+relationship handovers_set
+	fromColumn: Handovers.'Report set'
+	toColumn: 'Report sets'.'Report set'
+
+relationship miles_set
+	fromColumn: Miles.'Report set'
+	toColumn: 'Report sets'.'Report set'
+

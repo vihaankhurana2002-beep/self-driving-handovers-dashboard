@@ -1,0 +1,102 @@
+table Handovers
+	lineageTag: 536ae38b-b74b-4e76-8920-786ac5fa3ed5
+
+	measure Handovers = COUNTROWS(Handovers)
+		formatString: #,0
+		lineageTag: ffa639ce-60b3-4262-8356-fbc092d93bea
+
+	measure 'Test miles' = SUM(Miles[Miles])
+		formatString: #,0
+		lineageTag: df79794f-622d-44b4-af17-3173cae4aea6
+
+	measure 'Handovers per 1,000 miles' = DIVIDE([Handovers], [Test miles]) * 1000
+		formatString: #,0.00
+		lineageTag: 467a87be-f25c-467f-92c9-e5463a094898
+
+	measure 'Share of handovers' = DIVIDE([Handovers], CALCULATE([Handovers], ALL(Handovers[Cause])))
+		formatString: 0%
+		lineageTag: 5789d02e-6388-4182-b0c7-9b15995b6541
+
+	measure 'Share started by the car' = DIVIDE(CALCULATE([Handovers], Handovers[Initiated by] = "AV system"), [Handovers])
+		formatString: 0%
+		lineageTag: bbca88a4-54e1-4e05-8d27-7338b102d454
+
+	measure 'Monthly handovers' = IF(NOT ISBLANK(SELECTEDVALUE(Months[Month])), [Handovers])
+		formatString: #,0
+		lineageTag: bfc62694-9594-4106-b549-b0843d97d3d4
+
+	measure 'Monthly rate' = IF(NOT ISBLANK(SELECTEDVALUE(Months[Month])), [Handovers per 1,000 miles])
+		formatString: #,0.00
+		lineageTag: 7af33739-3b7f-4a22-bb60-aeb83fae0e31
+
+	column ID
+		dataType: int64
+		isHidden
+		lineageTag: b44b92ee-3a69-4d0f-b815-c02d5360af2b
+		summarizeBy: none
+		sourceColumn: ID
+
+	column 'Report set'
+		dataType: string
+		isHidden
+		lineageTag: 0147c4e3-2d74-474c-b29a-ba1de8035063
+		summarizeBy: none
+		sourceColumn: Report set
+
+	column Company
+		dataType: string
+		lineageTag: a8abf4fa-b6ae-412e-af58-d907eb90c2ff
+		summarizeBy: none
+		sourceColumn: Company
+
+	column Date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 9825e358-719e-48d8-b805-82a8675b4e76
+		summarizeBy: none
+		sourceColumn: Date
+
+	column Month
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: 8ce83814-1cc2-40a8-aff1-0d542c42ffec
+		summarizeBy: none
+		sourceColumn: Month
+
+	column 'Initiated by'
+		dataType: string
+		lineageTag: a406dbc8-3334-4c48-85ed-64b20bb2d79b
+		summarizeBy: none
+		sourceColumn: Initiated by
+
+	column Location
+		dataType: string
+		lineageTag: 373d18b6-0a0b-4bef-ab59-5b7e500a5f61
+		summarizeBy: none
+		sourceColumn: Location
+
+	column Cause
+		dataType: string
+		lineageTag: 7a5a3ad5-8641-41da-984b-f3cbe379cee7
+		summarizeBy: none
+		sourceColumn: Cause
+
+	column 'Reason as reported'
+		dataType: string
+		lineageTag: a1218464-5057-41fd-840b-b9a5c1699a8f
+		summarizeBy: none
+		sourceColumn: Reason as reported
+
+	partition Handovers = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents(#"Data file"), null, true),
+				    Data = Source{[Item="Disengagements",Kind="Table"]}[Data],
+				    Rows = Table.SelectRows(Data, each [Period] = "2024 report year" and [Report set] <> "Driverless (no driver)"),
+				    Keep = Table.SelectColumns(Rows, {"ID", "Report set", "Company", "Date", "Month", "Initiated by", "Location", "Cause", "Reason as reported"}),
+				    Typed = Table.TransformColumnTypes(Keep, {{"ID", Int64.Type}, {"Report set", type text}, {"Company", type text}, {"Date", type date}, {"Month", type date}, {"Initiated by", type text}, {"Location", type text}, {"Cause", type text}, {"Reason as reported", type text}})
+				in
+				    Typed
+
