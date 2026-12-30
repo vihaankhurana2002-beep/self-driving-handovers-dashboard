@@ -1,6 +1,6 @@
-# Why self-driving test cars hand control back to the driver
+# Why control goes back to the driver in self-driving tests
 
-A Power BI dashboard on California's public test reports. Companies that test self-driving cars there must report every time a car gives control back to its safety driver, with a written reason. The official word for this is a disengagement; here it is called a handover.
+A Power BI dashboard on California's public test reports. Companies that test self-driving cars there must report every time control goes back to the safety driver, with a written reason. The official word for this is a disengagement; here it is called a handover. In 2024 the driver took over in 91% of them and the car asked in 9%.
 
 ![Handovers by cause](causes.svg)
 
